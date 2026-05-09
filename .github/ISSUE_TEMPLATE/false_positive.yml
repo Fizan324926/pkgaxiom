@@ -1,0 +1,36 @@
+name: False positive
+description: pkgaxiom Blocked or Quarantined a package that is actually safe.
+title: "[false-positive] "
+labels: ["false-positive"]
+body:
+  - type: input
+    id: pkg
+    attributes:
+      label: Package name + version
+      placeholder: "react@18.0.0"
+    validations:
+      required: true
+  - type: input
+    id: ecosystem
+    attributes:
+      label: Ecosystem
+      description: "npm | pypi | maven"
+    validations:
+      required: true
+  - type: textarea
+    id: verdict
+    attributes:
+      label: pkgaxiom output
+      description: The full JSON verdict pkgaxiom emitted.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this should not have been flagged
+      description: |
+        What does the package actually do?  Why is the pattern that
+        triggered the verdict legitimate?
+    validations:
+      required: true

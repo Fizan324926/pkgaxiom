@@ -1,0 +1,43 @@
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   Copyright 2026 Fizan Ali
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+────────────────────────────────────────────────────────────────────────────────
+THIRD-PARTY LICENSES
+
+The pkgaxiom binary statically links the following Rust crates, all
+under permissive (MIT or Apache-2.0) licenses:
+
+- halo2_proofs / halo2_gadgets / halo2_poseidon / pasta_curves
+  (MIT OR Apache-2.0; ZK SNARK)
+- ed25519-dalek (BSD-3-Clause)
+- sha2 (MIT OR Apache-2.0)
+- serde / serde_json (MIT OR Apache-2.0)
+- flate2 with zlib-ng-compat (MIT OR Apache-2.0)
+- tar (MIT OR Apache-2.0)
+- thiserror (MIT OR Apache-2.0)
+- hex (MIT OR Apache-2.0)
+- time (MIT OR Apache-2.0)
+- simd-json (Apache-2.0 OR MIT)
+- rand / rand_core (MIT OR Apache-2.0)
+
+Full attribution is available via:
+
+    pkgaxiom credits
+
+A complete machine-readable SBOM is published with every release as
+`sbom.spdx.json`.

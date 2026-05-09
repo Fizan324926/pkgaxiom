@@ -1,0 +1,55 @@
+name: Bug report
+description: A reproducible bug, crash, or wrong behaviour from pkgaxiom.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug. Before submitting,
+        please check that no existing issue covers the same case.
+  - type: input
+    id: version
+    attributes:
+      label: pkgaxiom version
+      description: Output of `pkgaxiom version`.
+      placeholder: "pkgaxiom 0.1.0-alpha.1"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: "`uname -a` (Linux/macOS) or Windows version."
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command line you ran.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Full stdout + stderr + exit code.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: package
+    attributes:
+      label: Package or input that triggered the bug
+      description: |
+        If a public package, paste its name and version. If a private
+        package or local file, attach a minimal reproducer (the smallest
+        directory that reproduces the bug).

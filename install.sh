@@ -48,14 +48,21 @@ if [ -n "${PKGAXIOM_VERSION:-}" ]; then
 else
   echo "resolving latest pkgaxiom release..."
   if command -v curl >/dev/null 2>&1; then
-    version=$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" \
-      | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -1)
+    fetch_json="curl -fsSL"
   elif command -v wget >/dev/null 2>&1; then
-    version=$(wget -qO- "https://api.github.com/repos/${REPO}/releases/latest" \
-      | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -1)
+    fetch_json="wget -qO-"
   else
     echo "error: need curl or wget" >&2
     exit 1
+  fi
+  # Try /releases/latest first (skips prereleases by design).
+  version=$($fetch_json "https://api.github.com/repos/${REPO}/releases/latest" 2>/dev/null \
+    | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -1 || true)
+  # Fall back to the first entry of /releases (includes prereleases) —
+  # required during the alpha cycle where no stable release exists.
+  if [ -z "$version" ]; then
+    version=$($fetch_json "https://api.github.com/repos/${REPO}/releases?per_page=1" 2>/dev/null \
+      | sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p' | head -1 || true)
   fi
   if [ -z "$version" ]; then
     echo "error: could not determine latest version" >&2
